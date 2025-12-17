@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Order Receipt</h2>
+  <hr>
+  <p><strong>Order ID:</strong> {{ order.razorpay_order_id }}</p>
+  <p><strong>Status:</strong> {{ order.status }}</p>
+  <p><strong>Total Price:</strong> ₹{{ order.total_price }}</p>
+  <p><strong>Date:</strong> {{ order.created_at }}</p>
+
+  <h4 class="mt-4">Items</h4>
+  <ul>
+    {% for item in items %}
+      <li>{{ item.product.product_name }} - Quantity: {{ item.quantity }} - ₹{{ item.price_at_purchase }}</li>
+    {% endfor %}
+  </ul>
+
+  <a class="btn btn-primary mt-3" href="{% url 'download_order_pdf' order.id %}">Download PDF</a>
+</div>
+{% endblock %}

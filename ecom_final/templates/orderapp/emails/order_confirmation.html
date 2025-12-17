@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Confirmation</title>
+</head>
+<body>
+  <h2>Thank you for your order, {{ user.first_name|default:user.username }}!</h2>
+  <p>Your order ID is: <strong>#{{ order.razorpay_order_id }}</strong></p>
+  <p>Total Amount: ₹{{ order.total_price }}</p>
+
+  <h3>Items:</h3>
+  <ul>
+    {% for item in items %}
+      <li>{{ item.product.product_name }} - Quantity: {{ item.quantity }}</li>
+    {% endfor %}
+  </ul>
+
+  <p>You can download your receipt from this link:</p>
+  <a href="{{ receipt_url }}">{{ receipt_url }}</a>
+
+  <p>We appreciate your business!</p>
+</body>
+</html>

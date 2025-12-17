@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Banner/Header -->
+<div class="py-5 text-center text-white"
+    style="background: linear-gradient(to right, #343a40, #212529); min-height: 180px; margin-top: 60px;">
+    <div class="container">
+        <h2 class="display-5 fw-bold">Add Delivery Address</h2>
+        <p class="lead mb-0">Please provide your delivery information to complete the order.</p>
+    </div>
+</div>
+
+<!-- Delivery Address Form -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border border-primary rounded-4 p-4 bg-white">
+                <h3 class="mb-4 text-center text-primary fw-bold">Delivery Address</h3>
+
+                <form method="POST" action="{% url 'add_delivery_address' order_id=order.id %}" novalidate>
+                    {% csrf_token %}
+
+                    {% if messages %}
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            {% for message in messages %}
+                            <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Full Name -->
+                    <div class="form-group mb-3">
+                        <label for="full_name" class="form-label">Full Name</label>
+                        <input type="text" name="full_name" id="full_name" class="form-control" placeholder="John Doe"
+                            required pattern="^[A-Za-z ]+$" title="Name should only contain letters and spaces.">
+                    </div>
+
+
+                    <!-- Phone -->
+                    <!-- <div class="form-group mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" name="phone" id="phone" class="form-control" placeholder="+91 9876543210"
+                            required pattern="[0-9]{10}" title="Enter a 10-digit mobile number.">
+                    </div> -->
+
+                    <!-- Phone -->
+                    <div class="form-group mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <div class="input-group">
+                            <!-- Country Code Dropdown -->
+                            <select class="form-select" name="country_code" required>
+                                <option value="+91">🇮🇳 +91 (India)</option>
+                                <option value="+1">🇺🇸 +1 (USA)</option>
+                                <option value="+44">🇬🇧 +44 (UK)</option>
+                                <option value="+971">🇦🇪 +971 (UAE)</option>
+                                <option value="+880">🇧🇩 +880 (Bangladesh)</option>
+                                <!-- Add more if needed -->
+                            </select>
+                            <!-- Phone Number Input -->
+                            <input type="tel" name="phone" class="form-control" placeholder="Enter phone number"
+                                pattern="\d{10}" title="Enter 10-digit phone number" required>
+                        </div>
+                    </div>
+
+
+                    <!-- Address -->
+                    <div class="form-group mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea name="address" id="address" class="form-control" rows="3"
+                            placeholder="123, Main Street" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <!-- City -->
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" name="city" id="city" class="form-control" placeholder="Bangalore"
+                                required pattern="^[A-Za-z ]+$" title="City should only contain letters.">
+                        </div>
+
+                        <!-- State -->
+                        <div class="col-md-6 mb-3">
+                            <label for="state" class="form-label">State</label>
+                            <input type="text" name="state" id="state" class="form-control" placeholder="Karnataka"
+                                required pattern="^[A-Za-z ]+$" title="State should only contain letters.">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Postal Code -->
+                        <div class="col-md-6 mb-3">
+                            <label for="postal_code" class="form-label">Postal Code</label>
+                            <input type="text" name="postal_code" id="postal_code" class="form-control"
+                                placeholder="560001" required pattern="^\d{6}$" title="Postal code must be 6 digits.">
+                        </div>
+
+                        <!-- Country -->
+                        <div class="col-md-6 mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="country" id="country" class="form-control" placeholder="India"
+                                required pattern="^[A-Za-z ]+$" title="Country should only contain letters.">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-2">Save Address & Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
