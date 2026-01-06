@@ -83,6 +83,7 @@ ecom_final_project/
 └── requirements.txt
 
 ⚙️ Installation & Setup
+
 1️⃣ Clone the Repository
 git clone https://github.com/sajidmallick-prog/ecommerce_project.git
 cd ecommerce_project
